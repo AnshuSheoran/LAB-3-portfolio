@@ -1,0 +1,435 @@
+/* =====================================================
+   Lab 3 - Responsive Portfolio | Anshu Sheoran
+   Uses: Flexbox, Grid, Animations, Media Queries, rem/%/vw units
+   ===================================================== */
+
+/* ---------- 1. Colour theme (CSS variables) ---------- */
+:root {
+  --primary: #6c4ff5;      /* purple */
+  --primary-dark: #4b32c9;
+  --accent: #ff6fa5;       /* pink */
+  --dark: #1e1b3a;
+  --text: #444;
+  --light: #f6f4ff;
+  --white: #ffffff;
+}
+
+/* ---------- 2. Reset & base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;     /* smooth scrolling when menu links are clicked */
+  font-size: 100%;             /* 1rem = 16px */
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--white);
+}
+
+a { text-decoration: none; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* Keeps content centred with equal side margins */
+.container {
+  width: 90%;
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+/* ---------- 3. Header (Flexbox) ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--dark);
+  padding: 1rem 0;
+  box-shadow: 0 0.2rem 0.8rem rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.logo span { color: var(--accent); }
+
+.nav-links {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.nav-links a {
+  color: #ddd;
+  font-weight: 500;
+  padding-bottom: 0.2rem;
+  border-bottom: 0.15rem solid transparent;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+  border-color: var(--accent);
+}
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border-radius: 3rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  border: 0.15rem solid var(--primary);
+  transition: transform 0.3s, background 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-0.2rem);
+  box-shadow: 0 0.5rem 1rem rgba(108, 79, 245, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+}
+.btn-outline:hover {
+  background: var(--primary);
+  color: var(--white);
+  transform: translateY(-0.2rem);
+}
+
+/* ---------- 5. Hero section (Flexbox) ---------- */
+.hero {
+  background: linear-gradient(135deg, #ece8ff 0%, #ffeaf3 100%);
+  padding: 4rem 0;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero-inner {
+  display: flex;                 /* text left, image right */
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.hero-text {
+  flex: 1;
+  animation: fadeUp 1s ease;     /* fade-in on page load */
+}
+
+.hello {
+  font-size: 1.2rem;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.hero-text h1 {
+  font-size: 3.4rem;
+  color: var(--dark);
+  line-height: 1.2;
+}
+
+/* Colour-changing animated text */
+.animated-role {
+  font-size: 2rem;
+  margin: 0.5rem 0 1rem;
+  animation: colorChange 4s infinite;
+}
+
+.hero-desc {
+  max-width: 32rem;
+  margin-bottom: 1.8rem;
+  font-size: 1.1rem;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  animation: fadeUp 1.4s ease;
+}
+
+.hero-image img {
+  width: 20rem;
+  height: 20rem;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: top;          /* keeps the face in the frame */
+  border-radius: 50%;
+  border: 0.4rem solid var(--white);
+  box-shadow: 0 1rem 2.5rem rgba(108, 79, 245, 0.35);
+  transition: transform 0.4s;
+}
+.hero-image img:hover { transform: scale(1.05) rotate(2deg); }
+
+/* ---------- 6. General sections ---------- */
+.section { padding: 5rem 0; }
+.section-alt { background: var(--light); }
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--dark);
+  margin-bottom: 3rem;
+  position: relative;
+}
+/* small coloured line under each title */
+.section-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.25rem;
+  background: var(--accent);
+  margin: 0.6rem auto 0;
+  border-radius: 1rem;
+}
+
+/* ---------- 7. About (Grid) ---------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text p { margin-bottom: 1rem; }
+.about-text strong { color: var(--primary); }
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.fact-card {
+  background: var(--white);
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 1rem;
+  border-bottom: 0.25rem solid var(--primary);
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.fact-card:hover {
+  transform: translateY(-0.4rem);
+  box-shadow: 0 0.8rem 1.5rem rgba(108, 79, 245, 0.25);
+}
+.fact-card h3 { color: var(--primary); font-size: 1.4rem; }
+
+/* ---------- 8. Skills (Grid) ---------- */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.skill-card {
+  background: var(--white);
+  padding: 1.6rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.skill-card:hover {
+  transform: translateY(-0.5rem);
+  box-shadow: 0 0.8rem 1.8rem rgba(108, 79, 245, 0.25);
+}
+.skill-card h3 { color: var(--dark); margin-bottom: 0.4rem; }
+.skill-card p { font-size: 0.95rem; margin-bottom: 1rem; }
+
+.bar {
+  background: #e4e0fa;
+  border-radius: 2rem;
+  overflow: hidden;
+}
+.bar-fill {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: var(--white);
+  font-size: 0.75rem;
+  text-align: right;
+  padding: 0.15rem 0.6rem;
+  border-radius: 2rem;
+  animation: growBar 1.5s ease;   /* bar grows from left */
+}
+
+/* ---------- 9. Projects (Grid) ---------- */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+}
+
+.project-card {
+  background: var(--white);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-0.6rem) scale(1.02);
+  box-shadow: 0 1rem 2rem rgba(108, 79, 245, 0.3);
+}
+
+.project-banner {
+  height: 8rem;
+  display: flex;                  /* centre the label */
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.banner-1 { background: linear-gradient(135deg, #6c4ff5, #8f7bff); }
+.banner-2 { background: linear-gradient(135deg, #ff6fa5, #ff9ec4); }
+.banner-3 { background: linear-gradient(135deg, #00b894, #55efc4); }
+.banner-4 { background: linear-gradient(135deg, #fd9644, #fdcb6e); }
+
+.project-body { padding: 1.3rem; }
+.project-body h3 { color: var(--dark); margin-bottom: 0.4rem; }
+.project-body p { font-size: 0.95rem; margin-bottom: 0.8rem; }
+
+.tag {
+  display: inline-block;
+  background: var(--light);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.7rem;
+  border-radius: 2rem;
+  margin-bottom: 0.3rem;
+}
+
+/* ---------- 10. Contact (Flexbox) ---------- */
+.contact-wrapper {
+  display: flex;
+  gap: 3rem;
+  align-items: flex-start;
+}
+
+.contact-info { flex: 1; }
+.contact-info h3 { color: var(--dark); font-size: 1.6rem; margin-bottom: 0.5rem; }
+.contact-info p { margin-bottom: 0.6rem; }
+
+.contact-form {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--white);
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.08);
+}
+
+.contact-form label { font-weight: 600; color: var(--dark); }
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.7rem 1rem;
+  border: 0.1rem solid #ccc;
+  border-radius: 0.6rem;
+  font-family: inherit;
+  font-size: 1rem;
+  margin-bottom: 0.6rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0.5rem rgba(108, 79, 245, 0.35);
+}
+.contact-form .btn { align-self: flex-start; }
+
+/* ---------- 11. Footer ---------- */
+.footer {
+  background: var(--dark);
+  color: #ccc;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.95rem;
+}
+
+/* ---------- 12. Animations ---------- */
+/* Text slides up and fades in */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* "Full Stack Developer" changes colour */
+@keyframes colorChange {
+  0%   { color: #6c4ff5; }
+  25%  { color: #ff6fa5; }
+  50%  { color: #00b894; }
+  75%  { color: #fd9644; }
+  100% { color: #6c4ff5; }
+}
+
+/* Skill bars grow from 0 to full width */
+@keyframes growBar {
+  from { width: 0; }
+}
+
+/* ---------- 13. Responsive design (Media Queries) ---------- */
+
+/* Tablet - up to 900px */
+@media (max-width: 900px) {
+  .hero-text h1 { font-size: 2.8rem; }
+  .about-grid { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-wrapper { flex-direction: column; width: 100%; }
+  .contact-form { width: 100%; }
+}
+
+/* Mobile - up to 600px */
+@media (max-width: 600px) {
+  html { font-size: 92%; }
+
+  /* Header stacks: logo above menu */
+  .header-inner { flex-direction: column; gap: 0.6rem; }
+  .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+  /* Hero: text ABOVE image */
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero-text h1 { font-size: 2.3rem; }
+  .animated-role { font-size: 1.5rem; }
+  .hero-buttons { justify-content: center; }
+  .hero-image img { width: 15rem; height: 15rem; }
+
+  /* Grids become a single column */
+  .skills-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+
+  .section { padding: 3.5rem 0; }
+  .section-title { font-size: 1.8rem; }
+}
